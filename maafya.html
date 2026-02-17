@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maafin Aku Ya Sayang?</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        font-family: 'Poppins', sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at top, #ff7eb3, #ff758c, #ff4d6d);
+        overflow: hidden;
+    }
+
+    .card {
+        width: 90%;
+        max-width: 360px;
+        background: linear-gradient(145deg, #ff9aa2, #ff5c8a);
+        border-radius: 24px;
+        padding: 30px 20px;
+        text-align: center;
+        color: #fff;
+        box-shadow: 
+            0 20px 40px rgba(0,0,0,0.3),
+            inset 0 2px 5px rgba(255,255,255,0.5);
+        transform: perspective(1000px) rotateX(6deg);
+    }
+
+    h1 {
+        margin-bottom: 20px;
+        font-size: 22px;
+    }
+
+    .bar {
+        background: rgba(255,255,255,0.2);
+        padding: 16px;
+        border-radius: 14px;
+        margin-bottom: 20px;
+        min-height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: inset 0 4px 8px rgba(0,0,0,0.3);
+        transition: all 0.3s ease;
+    }
+
+    .btns {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    button {
+        flex: 1;
+        min-width: 120px;
+        padding: 12px;
+        border: none;
+        border-radius: 14px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.2s;
+        box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+    }
+
+    .yes {
+        background: linear-gradient(145deg, #7CFFB2, #2ECC71);
+        color: #0f5132;
+    }
+
+    .no {
+        background: linear-gradient(145deg, #ff6b6b, #e03131);
+        color: #fff;
+        position: relative;
+    }
+
+    .no.broken {
+        background: repeating-linear-gradient(
+            45deg,
+            #555,
+            #555 10px,
+            #333 10px,
+            #333 20px
+        );
+        color: #ccc;
+        cursor: not-allowed;
+    }
+
+    button:active {
+        transform: scale(0.95);
+    }
+
+    .crack {
+        position: absolute;
+        inset: 0;
+        background: url("https://i.imgur.com/2G7QpQ0.png") center/cover no-repeat;
+        opacity: 0.7;
+        pointer-events: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>💌 Valentine Mode</h1>
+    <div class="bar" id="barText">Maafin aku ya sayang? 😔</div>
+
+    <div class="btns">
+        <button class="yes" onclick="maafin()">Di Maafin 💖</button>
+        <button class="no" id="noBtn" onclick="gakMaafin()">Gak Dimaafin 💔</button>
+    </div>
+</div>
+
+<script>
+function maafin() {
+    document.getElementById("barText").innerText = 
+        "Terimakasih sengg 🥹\nSemoga kedepannya kita jadi lebih baik.\nLove you ❤️";
+}
+
+function gakMaafin() {
+    const bar = document.getElementById("barText");
+    const noBtn = document.getElementById("noBtn");
+
+    bar.innerText = "MAAF TOMBOL RUSAK, COBA LAGI 😆";
+    noBtn.classList.add("broken");
+    noBtn.innerHTML = 'Gak Dimaafin 💔<div class="crack"></div>';
+    noBtn.disabled = true;
+
+    setTimeout(() => {
+        bar.innerText = "Maafin aku ya sayang? 😔";
+    }, 5000);
+}
+</script>
+
+</body>
+</html>
